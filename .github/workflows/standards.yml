@@ -1,0 +1,39 @@
+name: Issue and PR checks
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    if: github.event.repository.private == false || vars.AI_NATIVE_FREE_CI == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Validate issue or pull request
+        shell: python
+        run: |
+          import json, os, re
+          from pathlib import Path
+          event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+          def sections(body):
+              body = re.sub(r"<!--.*?-->", "", body or "", flags=re.S)
+              parts = re.split(r"(?m)^#{2,3} ([^\n]+)\n", body.replace("\r\n","\n"))
+              return {key.strip(): value.strip() for key, value in zip(parts[1::2], parts[2::2])}
+          def check(fields, required):
+              missing = [key for key in required if fields.get(key, "").strip() in ("", "_No response_")]
+              if missing:
+                  raise ValueError("Missing sections: " + ", ".join(missing))
+          if "issue" in event:
+              check(sections(event["issue"]["body"]), ["Objective", "Scope", "Dependencies", "Acceptance criteria", "Verification plan"])
+          elif "pull_request" in event:
+              fields = sections(event["pull_request"]["body"])
+              check(fields, ["Linked issue", "Changes", "Verification evidence"])
+              if not re.search(r"#\d+\b|/issues/\d+\b", fields["Linked issue"]):
+                  raise ValueError("Link the issue number")
+          else:
+              assert sections("### Objective\n\nCheck result") == {"Objective": "Check result"}
+              try:
+                  check({}, ["Objective"])
+              except ValueError:
+                  pass
+              else:
+                  raise AssertionError("Missing objective was accepted")

@@ -1,0 +1,73 @@
+{
+  "name": "Epic",
+  "description": "Track a epic and its verification.",
+  "title": "[Epic] ",
+  "body": [
+    {
+      "type": "textarea",
+      "id": "milestones",
+      "attributes": {
+        "label": "Milestones",
+        "description": "List the features and their delivery order."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "objective",
+      "attributes": {
+        "label": "Objective",
+        "description": "Describe the intended outcome."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "scope",
+      "attributes": {
+        "label": "Scope",
+        "description": "List the work included and its boundaries."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "dependencies",
+      "attributes": {
+        "label": "Dependencies",
+        "description": "List blockers or enter None."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "acceptance-criteria",
+      "attributes": {
+        "label": "Acceptance criteria",
+        "description": "List observable completion conditions."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "verification-plan",
+      "attributes": {
+        "label": "Verification plan",
+        "description": "Explain how to check the result."
+      },
+      "validations": {
+        "required": true
+      }
+    }
+  ]
+}
