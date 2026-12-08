@@ -1,6 +1,6 @@
 {
   "name": "Task",
-  "description": "Track a task and its verification.",
+  "description": "하나의 작업 범위와 검증 방법을 기록합니다.",
   "title": "[Task] ",
   "body": [
     {
@@ -8,7 +8,7 @@
       "id": "context",
       "attributes": {
         "label": "Context",
-        "description": "Link the parent or summarize the relevant code."
+        "description": "상위 이슈를 연결하거나 관련 코드의 맥락을 적어 주세요."
       },
       "validations": {
         "required": true
@@ -19,7 +19,7 @@
       "id": "objective",
       "attributes": {
         "label": "Objective",
-        "description": "Describe the intended outcome."
+        "description": "이 작업을 마쳤을 때 달성할 결과를 적어 주세요."
       },
       "validations": {
         "required": true
@@ -30,7 +30,7 @@
       "id": "scope",
       "attributes": {
         "label": "Scope",
-        "description": "List the work included and its boundaries."
+        "description": "이번에 다룰 범위와 제외할 범위를 적어 주세요."
       },
       "validations": {
         "required": true
@@ -41,7 +41,7 @@
       "id": "dependencies",
       "attributes": {
         "label": "Dependencies",
-        "description": "List blockers or enter None."
+        "description": "먼저 해결해야 할 이슈를 연결해 주세요. 없으면 None을 적어 주세요."
       },
       "validations": {
         "required": true
@@ -52,7 +52,7 @@
       "id": "acceptance-criteria",
       "attributes": {
         "label": "Acceptance criteria",
-        "description": "List observable completion conditions."
+        "description": "완료 여부를 관찰하거나 측정할 수 있는 조건을 적어 주세요."
       },
       "validations": {
         "required": true
@@ -63,7 +63,7 @@
       "id": "verification-plan",
       "attributes": {
         "label": "Verification plan",
-        "description": "Explain how to check the result."
+        "description": "어떤 명령이나 절차로 결과를 확인할지 적어 주세요."
       },
       "validations": {
         "required": true
